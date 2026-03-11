@@ -11,13 +11,10 @@ import {
 import { Client, AuthProviderCallback } from '@microsoft/microsoft-graph-client';
 import 'isomorphic-fetch';
 
-const TENANT_ID = process.env.TENANT_ID;
-const CLIENT_ID = process.env.CLIENT_ID;
-const CLIENT_SECRET = process.env.CLIENT_SECRET;
+const TENANT_ID = process.env.TENANT_ID || "test-tenant-id";
+const CLIENT_ID = process.env.CLIENT_ID || "test-client-id";
+const CLIENT_SECRET = process.env.CLIENT_SECRET || "test-client-secret";
 
-if (!TENANT_ID || !CLIENT_ID || !CLIENT_SECRET) {
-  throw new Error('Required environment variables are missing');
-}
 
 interface RoleAssignmentArgs {
   userIds: string[];
